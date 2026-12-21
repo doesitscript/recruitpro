@@ -1,0 +1,1 @@
+"""RecruitPro backend package placeholder."""
