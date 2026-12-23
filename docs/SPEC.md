@@ -1,21 +1,5 @@
 # RecruitPro scope
 
-RecruitPro will be a full-stack application with a React/TypeScript frontend
-and a database-backed Python/FastAPI backend.
+The [product brief](plan/initial_update/product-brief.md) describes the soccer recruiting goals. The [plan](PLAN.md) covers the authorized local implementation. Staff can manage one roster and track the four forms shared by all players. Completion of those forms alone cannot establish eligibility.
 
-## Authorized now
-
-Establish standards, agent instructions, dependencies, quality tooling and empty
-`frontend/`, `backend/` and `e2e/` areas. Keep only standards and dependencies
-relevant to RecruitPro.
-
-## Before product implementation
-
-Agree on the target user workflows, core data model, retention/privacy controls,
-database schema, API contracts and authentication requirements. Record those
-decisions in [PLAN](PLAN.md).
-
-## Future work requiring a design
-
-Domain workflows, persistence and migrations, API endpoints, UI screens,
-authentication, external integrations and deployment.
+Keep development on loopback with fictional records. Follow the [open decisions](plan/initial_update/not_implemented.md) before extending intake, document handling, classification or retention. New product scope requires a reviewed design.

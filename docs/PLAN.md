@@ -1,7 +1,4 @@
-# Foundation boundary
+# RecruitPro plan
 
-Current scope: establish the RecruitPro project standards, tooling,
-documentation and empty `frontend/`, `backend/` and `e2e/` folders.
-
-Product planning follows agreement on requirements, data model and initial user
-workflows. No application implementation plan has been approved yet.
+The initial update request authorizes design and implementation of the local soccer tracker.
+See the [brief](plan/initial_update/product-brief.md), [implementation checklist](plan/initial_update/implementation-plan.md) and [unresolved scope](plan/initial_update/not_implemented.md).

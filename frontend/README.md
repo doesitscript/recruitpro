@@ -1,7 +1,3 @@
-# Frontend foundation
+# Roster
 
-Reserved for the RecruitPro React/Vite/TypeScript interface. `src/` and `public/`
-are intentionally empty. The Vite config and test coverage policy are ready;
-no `index.html`, React root, screens or app start command is supplied yet.
-Dependencies are managed in the repository root. See
-[process](../docs/PROCESS.md) and [tech stack](../docs/TECH_STACK.md).
+Run `npm run dev` in the repository root. Vite proxies /api to FastAPI. App.tsx owns roster state, Editor.tsx handles the profile form and api.ts owns HTTP calls. Run `npm run build` for the frontend bundle.

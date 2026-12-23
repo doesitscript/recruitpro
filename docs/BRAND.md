@@ -1,7 +1,3 @@
-# Visual foundation
+# RecruitPro interface
 
-RecruitPro has no approved visual identity or screens yet.
-
-Use readable typography, accessible contrast, consistent colors and plain
-labels. Decide palette, fonts, layout conventions and component patterns with
-the first frontend design.
+Use a dark teal header with a pitch mark, neutral surfaces, readable system type and green primary actions. Pair status colors with text and progress bars with percentages. Keep keyboard focus visible and stack form fields on narrow screens.

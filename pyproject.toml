@@ -1,7 +1,7 @@
 [project]
 name = "recruitpro"
-version = "0.1.0"
-description = "RecruitPro foundation; application implementation pending"
+version = "0.2.0"
+description = "Local soccer recruiting and onboarding tracker"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.141.1",

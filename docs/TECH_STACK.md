@@ -1,15 +1,15 @@
 # Technology foundation
 
-This is a development scaffold, not a running app.
+See the [quick start](../README.md) to run the local app.
 
 | Area | Foundation | State |
 | --- | --- | --- |
-| Backend | Python 3.12, uv, FastAPI, Uvicorn, HTTPX, python-dotenv | Dependencies configured; no service/API implemented |
-| Persistence | SQLite through Python's standard library | Candidate initial baseline; no database/schema created |
-| Frontend | React, React Router, Vite, strict TypeScript | Tooling configured in `frontend/`; no screen or entry point |
-| Python quality | Ruff, Pyright, pytest, pytest-cov | Lint/type tools configured; tests wait for behavior |
-| Frontend quality | ESLint, Prettier, tsc, Vitest, Testing Library, coverage-v8 | Configured; no UI tests yet |
-| Browser checks | Playwright 1.61.0 | Runner configured; no browsers downloaded or app tests yet |
+| Backend | Python 3.12, uv, FastAPI, Uvicorn, HTTPX, python-dotenv | Roster API |
+| Persistence | SQLite through Python's standard library | Versioned local database |
+| Frontend | React, React Router, Vite, strict TypeScript | Single-page React roster in frontend/ |
+| Python quality | Ruff, Pyright, pytest, pytest-cov | API and persistence tests |
+| Frontend quality | ESLint, Prettier, tsc, Vitest, Testing Library, coverage-v8 | Roster and editor tests |
+| Browser checks | Playwright 1.61.0 | Chromium roster workflow |
 | Git checks | Lefthook | Config provided; hook installation is explicit after Git initialization |
 
 ## Frameworks and tools
@@ -20,7 +20,7 @@ This is a development scaffold, not a running app.
 | **Uvicorn** | Backend Server | High-performance ASGI server that runs the FastAPI application locally and in production. |
 | **HTTPX** | Backend HTTP / Testing | Modern sync/async Python HTTP client used for outbound HTTP calls and as the transport behind FastAPI's test client. |
 | **python-dotenv** | Backend Config | Loads environment variables from local `.env` files so configuration stays out of source code. |
-| **SQLite (`sqlite3`)** | Persistence | Lightweight, file-based relational database built into Python's standard library; candidate initial persistence baseline. |
+| **SQLite (`sqlite3`)** | Persistence | Lightweight, file-based relational database built into Python's standard library; local persistence. |
 | **uv** | Python Tooling | Fast Python package and virtual environment manager that locks and syncs dependencies from `pyproject.toml`. |
 | **React (`react`, `react-dom`)** | Frontend UI | Component-based JavaScript/TypeScript library for building declarative, interactive user interfaces. |
 | **React Router** | Frontend Routing | Client-side routing library that maps browser URLs to React views and manages navigation state. |

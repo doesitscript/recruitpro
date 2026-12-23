@@ -23,3 +23,8 @@ dist/
 playwright-report/
 test-results/
 .DS_Store
+
+# SQLite transaction files
+*.sqlite3-*
+*.sqlite-*
+*.db-*
