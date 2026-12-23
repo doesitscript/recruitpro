@@ -1,0 +1,100 @@
+PLAYER FIELDS AND ONBOARDING — RecruitPro v0.2.0 (bc8a698)
+Reviewed against RecruitPro_Ethan/player fields.txt (d663a41)
+
+Use Add player or Edit player for the profile. Open Forms and contact
+on a roster entry for the checklist. Four checked boxes mean all four
+common forms are marked done. They do not establish overall eligibility.
+
+WHERE TO LOOK
+
+Paths start at the recruitpro project root. Open questions U01–U10 are
+in ../not_implemented.md relative to this file.
+
+  frontend/src/Editor.tsx:4–38,120–175   Form input, labels and submission
+  backend/models.py:8–54                 Input, Profile and Player validation
+  backend/store.py:17–30,50–66           Read and write a player
+  backend/migrations/001.sql:2–13        SQLite tables and constraints
+  backend/database.py:11–16              RECRUITPRO_DB or recruitpro.sqlite3
+
+IMPLEMENTED — DIRECT COLUMNS
+
+Original field       SQLite column           Behavior
+id                   players.id              Generated integer primary key
+first_name           players.first_name      Required, trimmed and nonblank
+last_name            players.last_name       Required, trimmed and nonblank
+commitment level     players.commitment      Interested / Committed / Not interested
+
+Changing commitment retains form progress. Staff can delete a player
+manually with confirmation in frontend/src/App.tsx, function discard.
+There is no automatic deletion for Not interested (U08).
+
+IMPLEMENTED — PROFILE FIELDS
+
+The second column names a JSON key inside players.profile, also the field
+on Profile in backend/models.py. These are not separate SQLite columns.
+For example, to locate the position in SQLite, use
+json_extract(players.profile, '$.position').
+
+Original field       JSON key              Behavior
+date_of_birth        date_of_birth         Required past date, stored YYYY-MM-DD
+country_of_origin    country               Required free text
+sex                  sex                   Required free text
+phone_number         phone                 Required text, no format check
+address              address               Required street address
+apt/suite/PO box     address_other         Optional address line 2
+city                 city                  Required text
+agent                agent_name            Optional name on this player
+agent phone number   agent_phone           Optional text
+agent email          agent_email           Optional, format checked if supplied
+position             position              Required soccer position
+highlight video      highlights            Optional list of up to 20 HTTP(S) URLs
+previous school      previous_school       Required school name
+is_transfer          transfer              Required yes/no, stored as a boolean
+club                 previous_club         Optional former club
+semester coming in   semester              Required Spring or Fall
+class year           class_year            Required text, no fixed year list
+needs tour           needs_tour            Required yes/no, stored as a boolean
+scholarship          scholarship           Required Full / Partial / None
+SWIC dorm room       dorm_room             Optional text
+notes                notes                 Optional, up to 4,000 characters
+
+The editor accepts one highlight URL per line. PlayerRow in
+frontend/src/App.tsx renders links and notes. Agent email belongs to
+the representative. There is no player email field.
+
+IMPLEMENTED — COMMON FORM COMPLETION
+
+Original requirement                        completions.code
+Affidavit                                   affidavit
+Application form 1                          application
+High school transcript or GED               transcript
+CDF                                         cdf
+
+backend/store.py:5–10 defines COMMON. PlayerRow calls toggle in
+frontend/src/api.ts through App. The complete route in backend/main.py:49–54
+calls set_step in backend/store.py:69–80. Checking an item inserts one
+(player_id, code) pair in completions. Unchecking removes it. SQLite
+prevents duplicate pairs and deletes them when the player is removed.
+The record function calculates 0%, 25%, 50%, 75% or 100% on read.
+Only completion is stored. There is no uploaded proof or automatic review.
+
+NOT IMPLEMENTED — QUESTIONS STILL OPEN
+
+U01  Player email, arrival year and partial intake. When must staff supply
+     those values, and may they save an incomplete profile?
+U02  ZIP/postal code, country directory and domestic classification. Which
+     country values are valid, who classifies players and when is ZIP required?
+U03  Passport, application form 2, English evaluation, bank statement, I-20
+     and visa. Who needs each item? Which waivers and TOEFL scale, if any,
+     would allow a score of 61 to satisfy the English requirement?
+U04  Offer letter and non-form steps from the referenced email. Which steps
+     belong on the list and which count toward completion?
+U05  Player picture, form files, video uploads and playback. Where should
+     files live and who can access them?
+U06  Age eligibility and SWIC dorm matching. What age range applies, who
+     maintains the address list and which addresses require a room number?
+U07  Middle name and a separate surname beyond last name. How should staff
+     enter additional names and which may be blank?
+U08  Timed removal of uninterested players. How long should records remain?
+U10  No has_agent flag, shared agent directory or contact history. Does a
+     name alone establish representation? Should edits affect other players?
